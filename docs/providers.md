@@ -18,7 +18,7 @@ openai:
   api_type: openai-completions  # or openai-responses
 ```
 
-**Models**: gpt-4, gpt-4-turbo, gpt-3.5-turbo, o1, o1-mini, etc.
+**Models**: GPT-6.3 Astra, GPT-6.2 Sol/Luna, GPT-6.2 Cyber, o-series reasoning models, etc.
 
 **Special Features**:
 - `api_type: openai-responses` uses the newer Responses API
@@ -35,7 +35,7 @@ anthropic:
   api_type: anthropic-messages
 ```
 
-**Models**: claude-3-opus, claude-3-sonnet, claude-3-haiku, claude-3.5-sonnet, etc.
+**Models**: claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5, claude-fable-5-2, etc.
 
 **Special Features**:
 - Uses Anthropic's Messages API
@@ -55,7 +55,7 @@ deepseek:
   thinking_enabled: false  # for DeepSeek-R1 thinking mode
 ```
 
-**Models**: deepseek-chat (V3), deepseek-reasoner (R1)
+**Models**: deepseek-chat, deepseek-flash (V4.1-Flash), deepseek-reasoner (R1)
 
 **Special Features**:
 - `thinking_enabled: true` enables DeepSeek-R1's thinking mode
@@ -73,7 +73,7 @@ kimi:
   api_type: openai-completions
 ```
 
-**Models**: moonshot-v1-8k, moonshot-v1-32k, moonshot-v1-128k, kimi-k2, etc.
+**Models**: kimi-k3.2-flash, kimi-k2.7-code, kimi-k3 series, etc.
 
 **Special Features**:
 - Currently uses generic OpenAIProvider (no dedicated class yet)
@@ -90,7 +90,7 @@ glm:
   api_type: openai-completions
 ```
 
-**Models**: glm-4, glm-4-flash, glm-4-plus, etc.
+**Models**: glm-5.4, glm-5.3-flash, glm-5 series, etc.
 
 **Special Features**:
 - Currently uses generic OpenAIProvider (no dedicated class yet)
@@ -107,7 +107,7 @@ doubao:
   api_type: openai-completions
 ```
 
-**Models**: doubao-pro-32k, doubao-lite-32k, etc.
+**Models**: doubao-seed-2.2-turbo, doubao-seed-2.1-pro/lite, doubao-seed-evolving, etc.
 
 **Special Features**:
 - Currently uses generic OpenAIProvider (no dedicated class yet)
@@ -124,7 +124,7 @@ qwen:
   api_type: openai-completions
 ```
 
-**Models**: qwen-turbo, qwen-plus, qwen-max, etc.
+**Models**: qwen4-max, qwen3.8-flash, qwen3.7-plus, qwen3 series, etc.
 
 **Special Features**:
 - `enable_search` parameter for built-in web search
@@ -300,7 +300,7 @@ llm = LLMClient("providers.yaml")
 # Basic chat
 response = llm.chat(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello!"},
@@ -310,7 +310,7 @@ response = llm.chat(
 # Streaming
 for chunk in llm.chat_stream(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Tell me a story"}],
 ):
     print(chunk.content, end="", flush=True)
@@ -340,7 +340,7 @@ for r in results.results:
 # LLM fallback
 response = llm.chat_with_fallback(
     messages=[{"role": "user", "content": "Hello"}],
-    model="gpt-4",
+    model="gpt-6.3-astra",
     providers=["openai", "anthropic", "deepseek"],
 )
 

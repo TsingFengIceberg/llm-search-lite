@@ -31,7 +31,7 @@ class OpenAIProvider(BaseLLMProvider):
 
         Args:
             messages: List of message dicts with "role" and "content".
-            model: Model name (e.g., "gpt-4", "deepseek-chat").
+            model: Model name (e.g., "gpt-6.3-astra", "deepseek-chat").
             temperature: Sampling temperature.
             max_tokens: Maximum tokens to generate.
             **kwargs: Additional provider-specific parameters.

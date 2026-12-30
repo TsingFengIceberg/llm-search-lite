@@ -36,11 +36,11 @@ class TestChatResponse:
     def test_chat_response_basic(self):
         resp = ChatResponse(
             content="Hello!",
-            model="gpt-4",
+            model="gpt-6.3-astra",
             provider="openai",
         )
         assert resp.content == "Hello!"
-        assert resp.model == "gpt-4"
+        assert resp.model == "gpt-6.3-astra"
         assert resp.provider == "openai"
         assert resp.usage is None
         assert resp.finish_reason is None
@@ -50,7 +50,7 @@ class TestChatResponse:
     def test_chat_response_full(self):
         resp = ChatResponse(
             content="Hello!",
-            model="gpt-4",
+            model="gpt-6.3-astra",
             provider="openai",
             usage={"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
             finish_reason="stop",

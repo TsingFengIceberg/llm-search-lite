@@ -23,7 +23,7 @@ search = SearchClient("providers.yaml")
 # Basic chat
 response = llm.chat(
     provider="openai",        # provider name from providers.yaml
-    model="gpt-4",            # model name
+    model="gpt-6.3-astra",           # model name (e.g., gpt-6.3-astra, claude-sonnet-5-6, deepseek-chat)
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is Python?"},
@@ -38,7 +38,7 @@ print(f"Usage: {response.usage}")
 # Chat with automatic fallback (tries providers in order)
 response = llm.chat_with_fallback(
     messages=[{"role": "user", "content": "Hello!"}],
-    model="gpt-4",
+    model="gpt-6.3-astra",
     providers=["openai", "anthropic"],  # try OpenAI first, then Anthropic
 )
 print(f"Fallback response: {response.content}")
@@ -77,7 +77,7 @@ for r in results.results:
 #     base_url: https://my-api.example.com
 #     api_type: anthropic-messages
 #
-# response = llm.chat(provider="my-anthropic", model="claude-3", messages=[...])
+# response = llm.chat(provider="my-anthropic", model="claude-sonnet-5-6", messages=[...])
 
 # === Error Handling ===
 from llm_search_lite import ProviderError, ConfigError
@@ -85,7 +85,7 @@ from llm_search_lite import ProviderError, ConfigError
 try:
     response = llm.chat(
         provider="nonexistent",
-        model="gpt-4",
+        model="gpt-6.3-astra",
         messages=[{"role": "user", "content": "test"}],
     )
 except ConfigError as e:

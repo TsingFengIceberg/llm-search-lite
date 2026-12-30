@@ -13,7 +13,7 @@ search = SearchClient("providers.yaml")
 # Use different providers for different tasks
 coding_response = llm.chat(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[
         {"role": "system", "content": "You are an expert Python developer."},
         {"role": "user", "content": "Write a function to reverse a string."},
@@ -22,7 +22,7 @@ coding_response = llm.chat(
 
 analysis_response = llm.chat(
     provider="anthropic",
-    model="claude-3-sonnet",
+    model="claude-sonnet-5-6",
     messages=[
         {"role": "user", "content": "Analyze this code for potential bugs."},
     ],
@@ -49,7 +49,7 @@ else:
 # Pass provider-specific kwargs
 response = llm.chat(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Hello"}],
     temperature=0.2,        # lower = more deterministic
     max_tokens=100,

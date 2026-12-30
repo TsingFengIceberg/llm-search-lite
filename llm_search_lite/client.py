@@ -34,7 +34,7 @@ class LLMClient:
 
         Args:
             provider: Provider name (e.g., "openai", "deepseek").
-            model: Model name (e.g., "gpt-4", "deepseek-chat").
+            model: Model name (e.g., "gpt-6.3-astra", "deepseek-chat").
             messages: List of message dicts with "role" and "content".
             **kwargs: Additional parameters (temperature, max_tokens, etc.).
 
@@ -59,7 +59,7 @@ class LLMClient:
 
         Args:
             provider: Provider name (e.g., "openai", "deepseek").
-            model: Model name (e.g., "gpt-4", "deepseek-chat").
+            model: Model name (e.g., "gpt-6.3-astra", "deepseek-chat").
             messages: List of message dicts with "role" and "content".
             **kwargs: Additional parameters (temperature, max_tokens, etc.).
 

@@ -1,5 +1,9 @@
 # llm-search-lite
 
+<p align="center">
+  English | <a href="./README.md">中文</a>
+</p>
+
 Lightweight unified client for LLM and Search APIs.
 
 ## Features
@@ -73,7 +77,7 @@ search = SearchClient(config)
 # Use them
 response = llm.chat(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.content)
@@ -145,13 +149,13 @@ All LLM providers support OpenAI Chat Completions or Anthropic Messages API:
 
 | Provider | Protocol | Notes |
 |----------|----------|-------|
-| OpenAI | `openai-completions` / `openai-responses` | GPT-4, GPT-3.5, o1 |
-| Anthropic | `anthropic-messages` | Claude 3, Claude 3.5 |
-| DeepSeek | `openai-completions` | DeepSeek-V3, DeepSeek-R1 |
-| Kimi/Moonshot | `openai-completions` | Kimi, Moonshot-v1 |
-| GLM/Zhipu | `openai-completions` | GLM-4, etc. |
-| Doubao | `openai-completions` | Doubao models |
-| Qwen | `openai-completions` | Qwen models |
+| OpenAI | `openai-completions` / `openai-responses` | GPT-6.3 Astra, GPT-6.2 Sol/Luna, o-series reasoning models |
+| Anthropic | `anthropic-messages` | Claude Opus 5.6, Sonnet 5.6, Haiku 5.5 |
+| DeepSeek | `openai-completions` | deepseek-chat, deepseek-flash (V4.1-Flash) |
+| Kimi/Moonshot | `openai-completions` | Kimi K3.2-Flash, K2.7-Code |
+| GLM/Zhipu | `openai-completions` | GLM-5.4, GLM-5.3-Flash, etc. |
+| Doubao | `openai-completions` | Doubao Seed 2.2-Turbo, Seed 2.1 series |
+| Qwen | `openai-completions` | Qwen4-Max, Qwen3.8-Flash, Qwen3.7-Plus |
 | **Custom** | `openai-completions` / `anthropic-messages` | Any compatible endpoint |
 
 ### Search Providers
@@ -324,8 +328,4 @@ python -m build
 
 ## License
 
-MIT License
-
-## Author
-
-Wu Gang
+[MIT License](LICENSE)

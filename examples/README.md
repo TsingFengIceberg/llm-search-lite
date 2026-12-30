@@ -30,7 +30,7 @@ search = SearchClient("providers.yaml")
 # LLM chat
 response = llm.chat(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.content)
@@ -51,7 +51,7 @@ for r in results.results:
 # Stream LLM response
 for chunk in llm.chat_stream(
     provider="openai",
-    model="gpt-4",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "Tell me a story"}],
 ):
     print(chunk.content, end="", flush=True)
@@ -63,7 +63,7 @@ for chunk in llm.chat_stream(
 # Try multiple providers in order
 response = llm.chat_with_fallback(
     messages=[{"role": "user", "content": "Hello"}],
-    model="gpt-4",
+    model="gpt-6.3-astra",
     providers=["openai", "anthropic", "deepseek"],
 )
 
