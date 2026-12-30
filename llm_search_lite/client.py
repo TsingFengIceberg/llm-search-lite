@@ -11,13 +11,16 @@ from .providers import get_provider_class, get_search_provider_class
 class LLMClient:
     """Unified LLM client with provider management and fallback support."""
 
-    def __init__(self, config_path: str = "providers.yaml"):
+    def __init__(self, config: str | dict | None = None):
         """Initialize LLM client.
 
         Args:
-            config_path: Path to providers.yaml configuration file.
+            config: Can be:
+                - dict: Configuration dictionary directly
+                - str: Path to YAML configuration file
+                - None: Search default paths (./providers.yaml, ~/.config/llm-search-lite/providers.yaml)
         """
-        self.config = load_config(config_path)
+        self.config = load_config(config)
         self._providers: dict[str, Any] = {}
 
     def chat(
@@ -95,13 +98,16 @@ class LLMClient:
 class SearchClient:
     """Unified Search client with provider management and failover."""
 
-    def __init__(self, config_path: str = "providers.yaml"):
+    def __init__(self, config: str | dict | None = None):
         """Initialize Search client.
 
         Args:
-            config_path: Path to providers.yaml configuration file.
+            config: Can be:
+                - dict: Configuration dictionary directly
+                - str: Path to YAML configuration file
+                - None: Search default paths (./providers.yaml, ~/.config/llm-search-lite/providers.yaml)
         """
-        self.config = load_config(config_path)
+        self.config = load_config(config)
         self._providers: dict[str, Any] = {}
 
     def search(
