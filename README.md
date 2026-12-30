@@ -1,8 +1,8 @@
+<h1 align="center">llm-search-lite</h1>
+
 <p align="center">
   <a href="./README_en.md">English</a> | 中文
 </p>
-
-<h1 align="center">llm-search-lite</h1>
 
 <p align="center">
   轻量级 LLM 与搜索 API 统一客户端。
