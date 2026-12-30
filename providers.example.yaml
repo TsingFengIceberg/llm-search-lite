@@ -1,0 +1,106 @@
+# providers.yaml.example
+# Copy this file to providers.yaml and fill in your API keys
+
+# LLM Providers
+llm_providers:
+  # Official OpenAI
+  openai:
+    api_key: ${OPENAI_API_KEY}
+    base_url: https://api.openai.com/v1
+    api_type: responses  # or chat_completions
+
+  # Official DeepSeek
+  deepseek:
+    api_key: ${DEEPSEEK_API_KEY}
+    base_url: https://api.deepseek.com/v1
+    api_type: chat_completions
+    thinking_enabled: false
+
+  # Official Anthropic
+  anthropic:
+    api_key: ${ANTHROPIC_API_KEY}
+    api_type: anthropic-messages
+
+  # Official Kimi/Moonshot
+  kimi:
+    api_key: ${KIMI_API_KEY}
+    base_url: https://api.moonshot.cn/v1
+    api_type: chat_completions
+
+  # Official GLM/Zhipu
+  glm:
+    api_key: ${GLM_API_KEY}
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    api_type: chat_completions
+
+  # Official Doubao
+  doubao:
+    api_key: ${DOUBAO_API_KEY}
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_type: chat_completions
+
+  # Relay station example (OpenAI-compatible)
+  lab_gpt:
+    api_key: ${LAB_GPT_API_KEY}
+    base_url: https://www.hdu3dvlab.site/v1
+    api_type: openai-completions
+
+  # Custom relay (OpenAI-compatible)
+  custom-relay:
+    api_key: ${CUSTOM_RELAY_API_KEY}
+    base_url: ${CUSTOM_RELAY_BASE_URL}
+    api_type: openai-completions
+
+  # Custom relay (Anthropic-compatible)
+  anthropic-relay:
+    api_key: ${ANTHROPIC_RELAY_API_KEY}
+    base_url: ${ANTHROPIC_RELAY_BASE_URL}
+    api_type: anthropic-messages
+
+  # Explicit provider_class (optional, for special cases)
+  special-provider:
+    api_key: ${SPECIAL_API_KEY}
+    base_url: ${SPECIAL_BASE_URL}
+    provider_class: openai  # explicitly use OpenAIProvider
+
+# Search Providers
+search_providers:
+  # Official Tavily
+  tavily:
+    api_key: ${TAVILY_API_KEY}
+
+  # Official Brave
+  brave:
+    api_key: ${BRAVE_API_KEY}
+
+  # DuckDuckGo (no API key needed)
+  ddg:
+    # No configuration needed
+
+  # Official DeepSeek Search
+  deepseek-search:
+    api_key: ${DEEPSEEK_API_KEY}
+    base_url: https://api.deepseek.com/v1
+
+  # Official Kimi Search
+  kimi-search:
+    api_key: ${KIMI_API_KEY}
+    base_url: https://api.moonshot.cn/v1
+
+  # Official GLM Search
+  glm-search:
+    api_key: ${GLM_API_KEY}
+    base_url: https://open.bigmodel.cn/api/paas/v4
+
+  # Self-hosted SearXNG
+  searxng:
+    base_url: http://localhost:8080
+
+# Default provider order (optional)
+default_llm_providers:
+  - deepseek
+  - openai
+
+default_search_providers:
+  - tavily
+  - ddg
