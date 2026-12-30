@@ -47,15 +47,15 @@ def get_provider_class(name: str, config: dict) -> type:
     Raises:
         ConfigError: If provider cannot be resolved.
     """
-    # Try direct registry lookup
-    if name in PROVIDER_REGISTRY:
-        return import_provider_class(PROVIDER_REGISTRY[name])
-
-    # Try explicit provider_class in config
+    # Try explicit provider_class in config first (highest priority)
     if "provider_class" in config:
         class_name = config["provider_class"]
         if class_name in PROVIDER_REGISTRY:
             return import_provider_class(PROVIDER_REGISTRY[class_name])
+
+    # Try direct registry lookup
+    if name in PROVIDER_REGISTRY:
+        return import_provider_class(PROVIDER_REGISTRY[name])
 
     # Try api_type auto-detection
     api_type = config.get("api_type", "openai-completions")
