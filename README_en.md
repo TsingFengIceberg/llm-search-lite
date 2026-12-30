@@ -1,10 +1,12 @@
-# llm-search-lite
-
 <p align="center">
   English | <a href="./README.md">中文</a>
 </p>
 
-Lightweight unified client for LLM and Search APIs.
+<h1 align="center">llm-search-lite</h1>
+
+<p align="center">
+  Lightweight unified client for LLM and Search APIs.
+</p>
 
 ## Features
 
