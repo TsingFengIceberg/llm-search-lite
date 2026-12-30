@@ -1,44 +1,39 @@
 # llm-search-lite
 
-Lightweight unified client for LLM and Search APIs.
-
 轻量级 LLM 与搜索 API 统一客户端。
 
-## Features
+## 特性
 
-- **Unified Interface**: Single `LLMClient` and `SearchClient` for all providers
-- **Flexible Configuration**: Dict config or YAML file, with `${ENV_VAR}` support
-- **Lightweight**: Minimal dependencies (openai, anthropic, pyyaml, requests, ddgs)
-- **Extensible**: Support for custom providers via configuration
-- **Type Safe**: Full type hints and data models
-- **Failover**: Automatic provider fallback for both LLM and Search
+- **统一接口**: 单一 `LLMClient` 和 `SearchClient` 支持所有 provider
+- **灵活配置**: 支持 dict 配置或 YAML 文件，支持 `${ENV_VAR}` 环境变量
+- **轻量级**: 最少依赖（openai, anthropic, pyyaml, requests, ddgs）
+- **可扩展**: 通过配置支持自定义 provider
+- **类型安全**: 完整类型提示和数据模型
+- **故障转移**: LLM 和搜索都支持自动 provider 降级
 
-## Installation
-
-```bash
-pip install llm-search-lite
-```
-
-Or from GitHub:
+## 安装
 
 ```bash
-git clone https://github.com/TsingFengIceberg/llm-search-lite.git
+# 从 GitHub 安装
+pip install git+https://github.com/TsingFengIceberg/llm-search-lite.git
+
+# 或者克隆后本地安装
 cd llm-search-lite
 pip install -e .
 ```
 
-## Quick Start
+## 快速开始
 
-There are two ways to configure llm-search-lite:
+llm-search-lite 有两种配置方式：
 
-### Dict Configuration (Recommended)
+### Dict 配置（推荐）
 
-Pass configuration directly as a Python dict. API keys can use `${ENV_VAR}` syntax to read from environment variables.
+直接在 Python 代码中传 dict 配置。API key 可以使用 `${ENV_VAR}` 语法从环境变量读取：
 
 ```python
 from llm_search_lite import LLMClient, SearchClient
 
-# Configure with dict + environment variables
+# 配置示例
 config = {
     "llm_providers": {
         "openai": {
@@ -50,7 +45,7 @@ config = {
             "api_key": "${ANTHROPIC_API_KEY}",
             "api_type": "anthropic-messages",
         },
-        # Custom relay (OpenAI-compatible)
+        # 自定义中转站（OpenAI 兼容）
         "my-relay": {
             "api_key": "${MY_RELAY_KEY}",
             "base_url": "https://my-relay.example.com/v1",
@@ -59,32 +54,32 @@ config = {
     },
     "search_providers": {
         "tavily": {"api_key": "${TAVILY_API_KEY}"},
-        "ddg": {},  # no API key needed
+        "ddg": {},  # 无需 API key
     },
     "default_llm_providers": ["openai", "anthropic"],
     "default_search_providers": ["tavily", "ddg"],
 }
 
-# Set environment variables
+# 设置环境变量
 import os
 os.environ["OPENAI_API_KEY"] = "sk-xxx"
 os.environ["ANTHROPIC_API_KEY"] = "sk-ant-xxx"
 os.environ["TAVILY_API_KEY"] = "tvly-xxx"
 
-# Initialize clients
+# 初始化客户端
 llm = LLMClient(config)
 search = SearchClient(config)
 
-# Use them
+# 使用
 response = llm.chat(
     provider="openai",
     model="gpt-4",
-    messages=[{"role": "user", "content": "Hello!"}],
+    messages=[{"role": "user", "content": "你好！"}],
 )
 print(response.content)
 
 results = search.search(
-    query="AI news",
+    query="AI 新闻",
     providers=["tavily", "ddg"],
     max_results=5,
 )
@@ -92,9 +87,9 @@ for r in results.results:
     print(f"{r.title}: {r.url}")
 ```
 
-### YAML Configuration File
+### YAML 配置文件
 
-Create a `providers.yaml` file (see `providers.example.yaml` for full template):
+创建 `providers.yaml` 文件（完整模板见 `providers.example.yaml`）：
 
 ```yaml
 # providers.yaml
@@ -108,7 +103,7 @@ llm_providers:
     api_key: ${ANTHROPIC_API_KEY}
     api_type: anthropic-messages
 
-  # Custom OpenAI-compatible relay
+  # 自定义 OpenAI 兼容中转站
   my-relay:
     api_key: ${MY_RELAY_KEY}
     base_url: https://my-relay.example.com/v1
@@ -128,60 +123,60 @@ default_search_providers:
   - ddg
 ```
 
-Then load it:
+然后加载：
 
 ```python
 from llm_search_lite import LLMClient, SearchClient
 
-# Explicit path
+# 显式指定路径
 llm = LLMClient("providers.yaml")
 search = SearchClient("providers.yaml")
 
-# Or auto-discover (searches ./providers.yaml, ~/.config/llm-search-lite/providers.yaml)
+# 或自动查找（搜索 ./providers.yaml, ~/.config/llm-search-lite/providers.yaml）
 llm = LLMClient()
 search = SearchClient()
 ```
 
-## Supported Providers
+## 支持的 Provider
 
 ### LLM Providers
 
-All LLM providers support OpenAI Chat Completions or Anthropic Messages API:
+所有 LLM provider 支持 OpenAI Chat Completions 或 Anthropic Messages API：
 
-| Provider | Protocol | Notes |
-|----------|----------|-------|
+| Provider | 协议 | 说明 |
+|----------|------|------|
 | OpenAI | `openai-completions` / `openai-responses` | GPT-4, GPT-3.5, o1 |
 | Anthropic | `anthropic-messages` | Claude 3, Claude 3.5 |
 | DeepSeek | `openai-completions` | DeepSeek-V3, DeepSeek-R1 |
 | Kimi/Moonshot | `openai-completions` | Kimi, Moonshot-v1 |
-| GLM/Zhipu | `openai-completions` | GLM-4, etc. |
-| Doubao | `openai-completions` | Doubao models |
-| Qwen | `openai-completions` | Qwen models |
-| **Custom** | `openai-completions` / `anthropic-messages` | Any compatible endpoint |
+| GLM/Zhipu | `openai-completions` | GLM-4, 等 |
+| Doubao | `openai-completions` | 豆包模型 |
+| Qwen | `openai-completions` | 通义千问 |
+| **自定义** | `openai-completions` / `anthropic-messages` | 任何兼容端点 |
 
 ### Search Providers
 
-| Provider | Type | API Key Required |
-|----------|------|------------------|
-| Tavily | REST API | Yes (free tier) |
-| Brave | REST API | Yes (free tier) |
-| DuckDuckGo | `ddgs` library | No |
-| DeepSeek Search | `/v1/tools/search` | Yes |
-| Kimi Search | `/v1/tools/search` | Yes |
-| GLM Search | `/api/paas/v4/web_search` | Yes |
-| SearXNG | Self-hosted metasearch | No (but needs instance URL) |
+| Provider | 类型 | 需要 API Key |
+|----------|------|-------------|
+| Tavily | REST API | 是（有免费额度） |
+| Brave | REST API | 是（有免费额度） |
+| DuckDuckGo | `ddgs` 库 | 否 |
+| DeepSeek Search | `/v1/tools/search` | 是 |
+| Kimi Search | `/v1/tools/search` | 是 |
+| GLM Search | `/api/paas/v4/web_search` | 是 |
+| SearXNG | 自建元搜索 | 否（需实例地址） |
 
-## API Reference
+## API 参考
 
 ### LLMClient
 
 ```python
 class LLMClient:
     def __init__(self, config: str | dict | None = None)
-        # config can be:
-        #   - dict: configuration dictionary
-        #   - str: path to YAML file
-        #   - None: auto-discover default paths
+        # config 可以是：
+        #   - dict: 配置字典
+        #   - str: YAML 文件路径
+        #   - None: 自动查找默认路径
     
     def chat(
         self,
@@ -190,6 +185,14 @@ class LLMClient:
         messages: list[dict],
         **kwargs
     ) -> ChatResponse
+    
+    def chat_stream(
+        self,
+        provider: str,
+        model: str,
+        messages: list[dict],
+        **kwargs
+    ) -> Iterator[ChatResponse]
     
     def chat_with_fallback(
         self,
@@ -215,7 +218,7 @@ class SearchClient:
     ) -> SearchResponse
 ```
 
-### Data Models
+### 数据模型
 
 ```python
 @dataclass
@@ -248,11 +251,11 @@ class SearchResult:
     content: str | None
 ```
 
-## Custom Providers
+## 自定义 Provider
 
-### OpenAI-compatible endpoint
+### OpenAI 兼容端点
 
-Any OpenAI-compatible API can be used without writing code:
+任何 OpenAI 兼容的 API 都可以直接使用，无需写代码：
 
 ```python
 config = {
@@ -266,7 +269,7 @@ config = {
 }
 ```
 
-### Anthropic-compatible endpoint
+### Anthropic 兼容端点
 
 ```python
 config = {
@@ -280,9 +283,9 @@ config = {
 }
 ```
 
-### Explicit provider_class
+### 显式指定 provider_class
 
-For special cases, you can explicitly specify which provider class to use:
+特殊情况下可以显式指定使用哪个 provider 类：
 
 ```python
 config = {
@@ -290,32 +293,32 @@ config = {
         "custom": {
             "api_key": "${CUSTOM_KEY}",
             "base_url": "https://custom.example.com/v1",
-            "provider_class": "openai",  # use OpenAIProvider
+            "provider_class": "openai",  # 使用 OpenAIProvider
         }
     }
 }
 ```
 
-## Examples
+## 示例
 
-See `examples/` directory for more usage examples:
+`examples/` 目录包含更多使用示例：
 
-- `basic_usage.py` - Basic LLM and Search usage
-- `advanced_usage.py` - Fallback chains, custom providers, batch operations
+- `basic_usage.py` - 基础 LLM 和搜索用法
+- `advanced_usage.py` - 故障转移、自定义 provider、批量操作
 
-## Development
+## 开发
 
 ```bash
-# Install dev dependencies
+# 安装开发依赖
 pip install -e ".[dev]"
 
-# Run tests
+# 运行测试
 pytest tests/ -v
 
-# Run integration tests (requires API keys)
+# 运行集成测试（需要 API key）
 pytest tests/ -v -m integration
 
-# Build package
+# 构建包
 python -m build
 ```
 
@@ -323,6 +326,6 @@ python -m build
 
 MIT License
 
-## Author
+## 作者
 
-Wu Gang
+吴刚 (Wu Gang)
