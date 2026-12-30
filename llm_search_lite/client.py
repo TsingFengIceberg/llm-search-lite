@@ -1,6 +1,6 @@
 """Client implementations for LLM and Search providers."""
 
-from typing import Any
+from typing import Any, Iterator
 
 from .config import load_config
 from .errors import ConfigError
@@ -47,6 +47,31 @@ class LLMClient:
         """
         p = self._get_provider(provider)
         return p.chat(messages, model, **kwargs)
+
+    def chat_stream(
+        self,
+        provider: str,
+        model: str,
+        messages: list[dict],
+        **kwargs,
+    ) -> Iterator[ChatResponse]:
+        """Stream chat completion from LLM provider.
+
+        Args:
+            provider: Provider name (e.g., "openai", "deepseek").
+            model: Model name (e.g., "gpt-4", "deepseek-chat").
+            messages: List of message dicts with "role" and "content".
+            **kwargs: Additional parameters (temperature, max_tokens, etc.).
+
+        Yields:
+            ChatResponse chunks with partial content.
+
+        Raises:
+            ConfigError: If provider not found in config.
+            ProviderError: If provider call fails.
+        """
+        p = self._get_provider(provider)
+        yield from p.chat_stream(messages, model, **kwargs)
 
     def chat_with_fallback(
         self,

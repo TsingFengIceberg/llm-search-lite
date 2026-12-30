@@ -514,13 +514,13 @@ BRAVE_API_KEY=BSAxxx
 
 | Provider | 说明 | Commit |
 |----------|------|--------|
-| OpenAIProvider | Responses + Chat Completions | `feat: add OpenAIProvider with Responses API support` |
-| DeepSeekProvider | thinking 参数 | `feat: add DeepSeekProvider with thinking support` |
-| AnthropicProvider | Messages API | `feat: add AnthropicProvider with Messages API` |
-| KimiProvider | 继承 OpenAI | `feat: add KimiProvider` |
-| GLMProvider | 继承 OpenAI | `feat: add GLMProvider` |
-| DoubaoProvider | 继承 OpenAI | `feat: add DoubaoProvider` |
-| QwenProvider | enable_search | `feat: add QwenProvider` |
+| OpenAIProvider | Chat Completions + Streaming | `feat: add OpenAIProvider with streaming support` |
+| DeepSeekProvider | thinking 参数（暂用 OpenAIProvider） | 未来需要 |
+| AnthropicProvider | Messages API + Streaming | `feat: add AnthropicProvider with streaming support` |
+| KimiProvider | 继承 OpenAI（暂用 OpenAIProvider） | 未来需要 |
+| GLMProvider | 继承 OpenAI（暂用 OpenAIProvider） | 未来需要 |
+| DoubaoProvider | 继承 OpenAI（暂用 OpenAIProvider） | 未来需要 |
+| QwenProvider | enable_search（暂用 OpenAIProvider） | 未来需要 |
 
 #### 3.2 中转站/自定义 Provider（1 天）
 
@@ -664,7 +664,7 @@ English:
 | Provider 注册 | 字符串路径 + 配置驱动 | 避免循环导入，支持中转站 |
 | Fallback | 简单顺序尝试 | 够用，不做复杂路由 |
 | 多模态 | 先不支持 | 简化接口，后续再加 |
-| 流式响应 | 支持 `chat_stream()` 返回 `Iterator[ChatResponse]` | LLM 长回复需要 |
+| 流式响应 | 支持 `chat_stream()` 返回 `Iterator[ChatResponse]` | LLM 长回复需要（已实现） |
 
 ---
 
